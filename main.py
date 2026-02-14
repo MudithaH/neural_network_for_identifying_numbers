@@ -1,4 +1,5 @@
 import tkinter as tk
+import numpy as np
 
 grid_size = 7
 cell_size = 50
@@ -11,7 +12,7 @@ class DrawingGrid:
         self.canvas = tk.Canvas(root, width=grid_size*cell_size, height=grid_size*cell_size, bg='white')
         self.canvas.pack()
 
-        self.grid = [[0]*grid_size for _ in range(grid_size)]
+        self.grid = [0] * grid_size * grid_size # actually a vector
         self.rectangles = [[None]*grid_size for _ in range(grid_size)]
 
         self.draw_grid()
@@ -32,18 +33,41 @@ class DrawingGrid:
                                                         
     def draw_cell(self, event):
         c, r = event.x // cell_size, event.y // cell_size
-        self.grid[r][c] = 1
+        self.grid[r*grid_size + c] = 1
         self.canvas.itemconfig(self.rectangles[r][c], fill='black')
 
     def clear_grid(self):
         for r in range(grid_size):
             for c in range(grid_size):
-                self.grid[r][c] = 0
+                self.grid[r*grid_size + c] = 0
                 self.canvas.itemconfig(self.rectangles[r][c], fill="white")
 
     def check(self):
-        for row in self.grid:
-            print(row)
+        print(self.grid)
+        
+class Network:
+    def __init__(self):
+        #weights
+        self.top_line = [0.2, 0.6, 1.0, 1.0, 1.0, 0.6, 0.2,
+                         0.1, 0.8, 0.6, 0.4, 0.6, 0.8, 0.1,
+                         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        
+        self.top_line = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                         0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+                         0.1, 0.8, 0.6, 0.4, 0.6, 0.8, 0.1,
+                         0.2, 0.6, 1.0, 1.0, 1.0, 0.6, 0.2,]
+        
+    def feedforward(self, a):
+        a1 = np.maximum(0, )
+
+
 
 if __name__ == '__main__':
     root = tk.Tk()
